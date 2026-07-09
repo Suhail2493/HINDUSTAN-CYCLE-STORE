@@ -152,6 +152,23 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted);
 }
 
+.input-premium {
+  @apply w-full pl-11 pr-4 py-3 text-sm outline-none transition-all duration-200;
+  background-color: #fff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+.input-premium:focus {
+  border-color: var(--brand-orange);
+  box-shadow: 0 0 0 3px var(--brand-orange-glow);
+}
+
+.input-premium::placeholder {
+  color: var(--text-muted);
+}
+
 /* ─── STATUS BADGES ─── */
 .status-badge {
   display: inline-flex;
