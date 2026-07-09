@@ -33,7 +33,7 @@ const Profile = () => {
                         <User className="w-9 h-9 sm:w-10 sm:h-10 text-orange-500/60" />
                     </motion.div>
                     <div className="text-center">
-                        <h2 className="font-['Outfit'] text-xl sm:text-2xl font-bold text-white mb-2">Please Login</h2>
+                        <h2 className="font-['Outfit'] text-xl sm:text-2xl font-bold text-gray-900 mb-2">Please Login</h2>
                         <p className="text-sm sm:text-base mb-6" style={{ color: 'var(--text-secondary)' }}>
                             You need to be logged in to view your profile.
                         </p>
@@ -68,7 +68,7 @@ const Profile = () => {
                                     {user.name?.charAt(0).toUpperCase()}
                                 </div>
                                 <div className="overflow-hidden">
-                                    <p className="font-['Outfit'] font-bold text-white text-lg truncate">{user.name}</p>
+                                    <p className="font-['Outfit'] font-bold text-gray-900 text-lg truncate">{user.name}</p>
                                     <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>{user.email}</p>
                                 </div>
                             </div>
@@ -84,7 +84,7 @@ const Profile = () => {
                                     <button
                                         key={item.id}
                                         onClick={() => setTab(item.id)}
-                                        className={`w-full flex items-center justify-between px-5 py-4 text-sm font-medium transition-all ${activeTab === item.id ? 'bg-orange-500/10 text-orange-400 border-r-2 border-orange-500' : 'text-white hover:bg-white/5'}`}
+                                        className={`w-full flex items-center justify-between px-5 py-4 text-sm font-medium transition-all ${activeTab === item.id ? 'bg-orange-500/10 text-orange-400 border-r-2 border-orange-500' : 'text-gray-900 hover:bg-white/5'}`}
                                     >
                                         <span className="flex items-center gap-3">{item.icon}{item.label}</span>
                                         <ChevronRight className={`w-4 h-4 transition-transform ${activeTab === item.id ? 'translate-x-1' : ''}`} />
@@ -185,14 +185,14 @@ const ProfileDetails = () => {
     return (
         <div className="glass-card glow-border">
             <div className="flex items-center justify-between px-6 py-5 border-b" style={{ borderColor: 'var(--border-card)' }}>
-                <h2 className="font-['Outfit'] text-xl font-bold text-white">Account Details</h2>
+                <h2 className="font-['Outfit'] text-xl font-bold text-gray-900">Account Details</h2>
                 {!editing ? (
                     <button onClick={() => setEditing(true)} className="btn-ghost py-2 px-4 text-sm gap-2">
                         <Edit3 className="w-4 h-4" /> Edit
                     </button>
                 ) : (
                     <div className="flex gap-3">
-                        <button onClick={() => setEditing(false)} className="btn-ghost py-2 px-4 text-sm gap-2 text-white/70 hover:text-white">
+                        <button onClick={() => setEditing(false)} className="btn-ghost py-2 px-4 text-sm gap-2 text-gray-600 hover:text-gray-900">
                             <X className="w-4 h-4" /> Cancel
                         </button>
                         <button onClick={handleSave} disabled={saving} className="btn-primary py-2 px-4 text-sm gap-2 disabled:opacity-60">
@@ -278,7 +278,7 @@ const ProfileField = ({ icon, label, value, editing, onChange, placeholder, read
                 />
             )
         ) : (
-            <p className={`text-sm px-4 py-3.5 rounded-xl border ${readOnly ? 'opacity-70 cursor-not-allowed' : ''} ${value ? 'text-white' : 'italic text-white/40'}`} 
+            <p className={`text-sm px-4 py-3.5 rounded-xl border ${readOnly ? 'opacity-70 cursor-not-allowed' : ''} ${value ? 'text-gray-900' : 'italic text-gray-400'}`} 
                style={{ background: 'rgba(255,255,255,0.02)', borderColor: 'var(--border-card)' }}>
                 {value || placeholder || '—'}
             </p>
@@ -310,7 +310,7 @@ const MyOrders = () => {
         return (
             <div className="glass-card p-16 text-center">
                 <Package className="w-16 h-16 mx-auto mb-5 opacity-20" style={{ color: 'var(--text-muted)' }} />
-                <h3 className="font-['Outfit'] text-2xl font-bold text-white mb-2">No Orders Yet</h3>
+                <h3 className="font-['Outfit'] text-2xl font-bold text-gray-900 mb-2">No Orders Yet</h3>
                 <p className="mb-8 text-sm" style={{ color: 'var(--text-secondary)' }}>Your orders will appear here once you make a purchase.</p>
                 <Link to="/shop" className="btn-primary inline-flex">Start Shopping</Link>
             </div>
@@ -320,7 +320,7 @@ const MyOrders = () => {
     return (
         <div className="space-y-5">
             <div className="glass-card px-6 py-5 flex items-center justify-between">
-                <h2 className="font-['Outfit'] text-xl font-bold text-white">My Orders</h2>
+                <h2 className="font-['Outfit'] text-xl font-bold text-gray-900">My Orders</h2>
                 <span className="badge-orange">{orders.length} Orders</span>
             </div>
             {orders.map(order => (
@@ -347,7 +347,7 @@ const OrderCard = ({ order }) => {
                 <div className="flex flex-wrap gap-6 sm:gap-10 text-sm">
                     <div>
                         <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Order Date</p>
-                        <p className="font-medium text-white">{date}</p>
+                        <p className="font-medium text-gray-900">{date}</p>
                     </div>
                     <div>
                         <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Total</p>
@@ -355,7 +355,7 @@ const OrderCard = ({ order }) => {
                     </div>
                     <div>
                         <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Payment</p>
-                        <p className="font-medium text-white">{order.paymentMethod}</p>
+                        <p className="font-medium text-gray-900">{order.paymentMethod}</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -375,10 +375,10 @@ const OrderCard = ({ order }) => {
                             <img src={item.product?.imageUrl} alt={item.product?.name} className="w-full h-full object-contain" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <p className="font-bold text-white text-base truncate mb-1">{item.product?.name}</p>
+                            <p className="font-bold text-gray-900 text-base truncate mb-1">{item.product?.name}</p>
                             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Qty: {item.quantity} × ₹{Number(item.price).toLocaleString('en-IN')}</p>
                         </div>
-                        <p className="font-black text-white text-base">₹{Number(item.price * item.quantity).toLocaleString('en-IN')}</p>
+                        <p className="font-black text-gray-900 text-base">₹{Number(item.price * item.quantity).toLocaleString('en-IN')}</p>
                     </div>
                 ))}
                 
@@ -403,7 +403,7 @@ const OrderCard = ({ order }) => {
                             <MapPin className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
                             <div>
                                 <p className="text-xs font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Shipping Address</p>
-                                <p className="text-sm leading-relaxed text-white">{order.shippingAddress}</p>
+                                <p className="text-sm leading-relaxed text-gray-900">{order.shippingAddress}</p>
                             </div>
                         </div>
                     </motion.div>
@@ -422,7 +422,7 @@ const MyWishlist = ({ wishlist, removeFromWishlist, addToCart }) => {
         return (
             <div className="glass-card p-16 text-center">
                 <Heart className="w-16 h-16 mx-auto mb-5 opacity-20" style={{ color: 'var(--text-muted)' }} />
-                <h3 className="font-['Outfit'] text-2xl font-bold text-white mb-2">Your Wishlist is Empty</h3>
+                <h3 className="font-['Outfit'] text-2xl font-bold text-gray-900 mb-2">Your Wishlist is Empty</h3>
                 <p className="mb-8 text-sm" style={{ color: 'var(--text-secondary)' }}>Save items you love to your wishlist.</p>
                 <Link to="/shop" className="btn-primary inline-flex">Explore Products</Link>
             </div>
@@ -444,7 +444,7 @@ const MyWishlist = ({ wishlist, removeFromWishlist, addToCart }) => {
     return (
         <div className="space-y-5">
             <div className="glass-card px-6 py-5 flex items-center justify-between">
-                <h2 className="font-['Outfit'] text-xl font-bold text-white">My Wishlist</h2>
+                <h2 className="font-['Outfit'] text-xl font-bold text-gray-900">My Wishlist</h2>
                 <span className="badge-orange">{wishlist.length} Items</span>
             </div>
             
@@ -474,7 +474,7 @@ const MyWishlist = ({ wishlist, removeFromWishlist, addToCart }) => {
                                 <div className="flex justify-between items-start mb-2">
                                     <div className="flex-1 pr-3">
                                         <Link to={`/products/${product.id}`}>
-                                            <h3 className="font-['Outfit'] font-bold text-white hover:text-orange-400 transition-colors text-base line-clamp-1">{product.name}</h3>
+                                            <h3 className="font-['Outfit'] font-bold text-gray-900 hover:text-orange-400 transition-colors text-base line-clamp-1">{product.name}</h3>
                                         </Link>
                                         <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{product.brand} · {product.category}</p>
                                     </div>
