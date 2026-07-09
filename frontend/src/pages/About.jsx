@@ -34,7 +34,7 @@ const About = () => {
     ];
 
     const brands = [
-        'Hero', 'Hercules', 'Avon', 'Atlas Leader', 'BSA', 'Trek', 'Firefox', '50+ More'
+        'Hero', 'Hercules', 'Avon', 'Atlas', 'Leader', 'BSA', 'Trek', 'Firefox', '50+ More'
     ];
 
     const team = [
