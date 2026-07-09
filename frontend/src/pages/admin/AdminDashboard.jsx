@@ -78,7 +78,7 @@ const AdminDashboard = () => {
                             <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center">
                                 <LayoutDashboard className="w-5 h-5" />
                             </div>
-                            <h1 className="font-['Outfit'] text-3xl sm:text-4xl font-black text-white">Admin Dashboard</h1>
+                            <h1 className="font-['Outfit'] text-3xl sm:text-4xl font-black text-gray-900">Admin Dashboard</h1>
                         </div>
                         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Manage your inventory and track store performance.</p>
                     </div>
@@ -101,7 +101,7 @@ const AdminDashboard = () => {
                             <div className="p-2 rounded-lg bg-green-500/10 text-green-400">
                                 <DollarSign className="w-5 h-5" />
                             </div>
-                            <h2 className="font-bold text-white uppercase tracking-wider text-xs">Total Sales Revenue</h2>
+                            <h2 className="font-bold text-gray-900 uppercase tracking-wider text-xs">Total Sales Revenue</h2>
                         </div>
                         <p className="text-4xl font-black gradient-text">₹{stats.totalSales?.toLocaleString('en-IN') || 0}</p>
                     </motion.div>
@@ -117,9 +117,9 @@ const AdminDashboard = () => {
                             <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
                                 <Package className="w-5 h-5" />
                             </div>
-                            <h2 className="font-bold text-white uppercase tracking-wider text-xs">Total Orders Processed</h2>
+                            <h2 className="font-bold text-gray-900 uppercase tracking-wider text-xs">Total Orders Processed</h2>
                         </div>
-                        <p className="text-4xl font-black text-white">{stats.totalOrders?.toLocaleString('en-IN') || 0}</p>
+                        <p className="text-4xl font-black text-gray-900">{stats.totalOrders?.toLocaleString('en-IN') || 0}</p>
                     </motion.div>
 
                     {/* Out of Stock Alert */}
@@ -131,10 +131,10 @@ const AdminDashboard = () => {
                         style={{ background: outOfStock.length > 0 ? 'rgba(239,68,68,0.05)' : 'var(--bg-surface)' }}
                     >
                         <div className="flex items-center gap-3 mb-4">
-                            <div className={`p-2 rounded-lg ${outOfStock.length > 0 ? 'bg-red-500/10 text-red-500' : 'bg-white/5 text-white/50'}`}>
+                            <div className={`p-2 rounded-lg ${outOfStock.length > 0 ? 'bg-red-500/10 text-red-500' : 'bg-white/5 text-gray-900/50'}`}>
                                 <AlertCircle className="w-5 h-5" />
                             </div>
-                            <h2 className={`font-bold uppercase tracking-wider text-xs ${outOfStock.length > 0 ? 'text-red-400' : 'text-white/50'}`}>
+                            <h2 className={`font-bold uppercase tracking-wider text-xs ${outOfStock.length > 0 ? 'text-red-400' : 'text-gray-900/50'}`}>
                                 Out of Stock Alerts
                             </h2>
                         </div>
@@ -158,7 +158,7 @@ const AdminDashboard = () => {
                 <div className="glass-card overflow-hidden">
                     <div className="px-6 py-5 border-b flex items-center gap-3" style={{ borderColor: 'var(--border-card)' }}>
                         <Bike className="w-5 h-5 text-orange-500" />
-                        <h2 className="font-['Outfit'] text-xl font-bold text-white">Product Inventory</h2>
+                        <h2 className="font-['Outfit'] text-xl font-bold text-gray-900">Product Inventory</h2>
                         <span className="badge-orange ml-auto">{products.length} Products</span>
                     </div>
                     
@@ -186,13 +186,13 @@ const AdminDashboard = () => {
                                                     />
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <div className="font-bold text-white truncate max-w-[200px] sm:max-w-[300px]">{product.name}</div>
+                                                    <div className="font-bold text-gray-900 truncate max-w-[200px] sm:max-w-[300px]">{product.name}</div>
                                                     <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{product.brand}</div>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <div className="font-bold text-white">₹{product.price?.toLocaleString('en-IN')}</div>
+                                            <div className="font-bold text-gray-900">₹{product.price?.toLocaleString('en-IN')}</div>
                                         </td>
                                         <td>
                                             <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-md" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-subtle)' }}>

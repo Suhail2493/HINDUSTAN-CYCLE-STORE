@@ -114,7 +114,7 @@ const UpdateProduct = () => {
                         <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
                             <Save className="w-5 h-5" />
                         </div>
-                        <h1 className="font-['Outfit'] text-3xl sm:text-4xl font-black text-white">Update Product</h1>
+                        <h1 className="font-['Outfit'] text-3xl sm:text-4xl font-black text-gray-900">Update Product</h1>
                     </div>
                     <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Modify existing product details in your catalog.</p>
                 </div>
@@ -128,7 +128,7 @@ const UpdateProduct = () => {
                         
                         {/* Basic Info */}
                         <div>
-                            <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Basic Information</h2>
+                            <h2 className="text-lg font-bold text-gray-900 mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Basic Information</h2>
                             <div className="grid grid-cols-1 gap-6">
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>Product Name *</label>
@@ -144,7 +144,7 @@ const UpdateProduct = () => {
 
                         {/* Pricing & Inventory */}
                         <div>
-                            <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Pricing & Inventory</h2>
+                            <h2 className="text-lg font-bold text-gray-900 mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Pricing & Inventory</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>Price (₹) *</label>
@@ -159,7 +159,7 @@ const UpdateProduct = () => {
 
                         {/* Classification */}
                         <div>
-                            <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Classification</h2>
+                            <h2 className="text-lg font-bold text-gray-900 mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Classification</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>Category *</label>
@@ -183,13 +183,13 @@ const UpdateProduct = () => {
 
                         {/* Image */}
                         <div>
-                            <h2 className="text-lg font-bold text-white mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Product Image</h2>
+                            <h2 className="text-lg font-bold text-gray-900 mb-5 pb-2 border-b uppercase tracking-wider" style={{ borderColor: 'var(--border-subtle)' }}>Product Image</h2>
                             
                             <div className="flex gap-4 mb-6">
                                 <button 
                                     type="button" 
                                     onClick={() => setImageType('URL')} 
-                                    className={`py-3 px-6 rounded-xl flex items-center justify-center gap-2 font-bold transition-colors border ${imageType === 'URL' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-[rgba(255,255,255,0.02)] text-white/50 border-[var(--border-subtle)] hover:bg-[rgba(255,255,255,0.05)]'}`}
+                                    className={`py-3 px-6 rounded-xl flex items-center justify-center gap-2 font-bold transition-colors border ${imageType === 'URL' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-[rgba(255,255,255,0.02)] text-gray-900/50 border-[var(--border-subtle)] hover:bg-[rgba(255,255,255,0.05)]'}`}
                                 >
                                     <LinkIcon className="w-4 h-4" /> Keep/Update Image URL
                                 </button>
@@ -230,7 +230,7 @@ const UpdateProduct = () => {
                             <button 
                                 type="submit" 
                                 disabled={isSubmitting}
-                                className="w-full py-4 text-lg justify-center font-bold text-white rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition-all disabled:opacity-50 disabled:shadow-none flex items-center"
+                                className="w-full py-4 text-lg justify-center font-bold text-gray-900 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition-all disabled:opacity-50 disabled:shadow-none flex items-center"
                                 style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)' }}
                             >
                                 {isSubmitting ? (
