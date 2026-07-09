@@ -63,11 +63,11 @@ const Login = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7, delay: 0.2 }}
                     >
-                        <h2 className="font-['Outfit'] text-4xl xl:text-5xl font-black leading-tight mb-4">
+                        <h2 className="font-['Outfit'] text-4xl xl:text-5xl font-black leading-tight mb-4 text-white">
                             Welcome<br />
                             <span className="gradient-text">Back, Rider</span>
                         </h2>
-                        <p className="text-sm xl:text-base leading-relaxed max-w-sm" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="text-sm xl:text-base leading-relaxed max-w-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                             Sign in to access your cart, track orders, and explore our premium collection.
                         </p>
                     </motion.div>
@@ -86,7 +86,7 @@ const Login = () => {
                                 style={{
                                     background: 'rgba(255,255,255,0.04)',
                                     border: '1px solid rgba(255,255,255,0.06)',
-                                    color: 'var(--text-secondary)'
+                                    color: 'rgba(255, 255, 255, 0.7)'
                                 }}
                             >
                                 {text}
@@ -127,7 +127,7 @@ const Login = () => {
 
                     <div className="mb-7">
                         <h1 className="font-['Outfit'] text-2xl sm:text-3xl font-black mb-2">Sign In</h1>
-                        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                             Don't have an account?{' '}
                             <Link to="/register" className="text-orange-400 hover:text-orange-300 font-semibold transition">
                                 Create one free →
@@ -138,7 +138,7 @@ const Login = () => {
                     <form onSubmit={handleLogin} className="space-y-5">
                         {/* Email */}
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                                 Email Address
                             </label>
                             <div className="relative">
@@ -157,7 +157,7 @@ const Login = () => {
 
                         {/* Password */}
                         <div>
-                            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                                 Password
                             </label>
                             <div className="relative">

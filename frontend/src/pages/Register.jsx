@@ -105,11 +105,11 @@ const Register = () => {
 
                 {/* Center content */}
                 <div className="relative z-10 space-y-6">
-                    <h2 className="font-['Outfit'] text-4xl xl:text-5xl font-black leading-tight">
+                    <h2 className="font-['Outfit'] text-4xl xl:text-5xl font-black leading-tight text-white">
                         Join the<br />
                         <span className="gradient-text">Riding Club</span>
                     </h2>
-                    <p className="max-w-sm text-sm xl:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="max-w-sm text-sm xl:text-base leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                         Create your account to unlock exclusive deals, track your orders, and become part of the Hindustan Cycle community.
                     </p>
 
@@ -193,13 +193,13 @@ const Register = () => {
                             {step === 1 ? 'Create Account' : 'Verify Email'}
                         </h1>
                         {step === 1 && (
-                            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                            <p className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                                 Already have an account?{' '}
                                 <Link to="/login" className="text-orange-400 hover:text-orange-300 font-semibold transition">Sign in →</Link>
                             </p>
                         )}
                         {step === 2 && (
-                            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                            <p className="text-sm" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                                 OTP sent to <span className="text-white font-medium break-all">{email}</span>
                             </p>
                         )}
@@ -218,7 +218,7 @@ const Register = () => {
                             >
                                 {/* Name */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>Full Name</label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Full Name</label>
                                     <div className="relative">
                                         <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: 'var(--text-muted)' }} />
                                         <input
@@ -235,7 +235,7 @@ const Register = () => {
 
                                 {/* Email */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>Email Address</label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Email Address</label>
                                     <div className="relative">
                                         <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: 'var(--text-muted)' }} />
                                         <input
@@ -252,7 +252,7 @@ const Register = () => {
 
                                 {/* Password */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>Password</label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>Password</label>
                                     <div className="relative">
                                         <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: 'var(--text-muted)' }} />
                                         <input
@@ -309,7 +309,7 @@ const Register = () => {
                                 className="space-y-5"
                             >
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-secondary)' }}>
+                                    <label className="block text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'rgba(255, 255, 255, 0.7)' }}>
                                         Enter 6-Digit OTP
                                     </label>
                                     <input
