@@ -166,7 +166,7 @@ const Login = () => {
                                     id="login-password"
                                     type={showPassword ? 'text' : 'password'}
                                     required
-                                    placeholder="••••••••"
+                                    placeholder="Enter your password"
                                     value={password}
                                     onChange={e => setPassword(e.target.value)}
                                     className="input-premium pr-12"
