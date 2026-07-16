@@ -36,6 +36,8 @@ const Navbar = () => {
         navigate('/');
     };
 
+    const isAdmin = user && (user.role === 'ROLE_ADMIN' || user.email === 'admin@example.com');
+
     const handleSearch = (e) => {
         e.preventDefault();
         const query = e.target.search.value;
@@ -162,14 +164,11 @@ const Navbar = () => {
                                                         <p className="text-xs text-gray-500 truncate">{user.email}</p>
                                                     </div>
                                                     
-                                                    {user.isAdmin ? (
-                                                        <DropdownItem to="/admin/dashboard" icon={<Menu className="w-4 h-4" />} label="Dashboard" onClick={() => setDropdownOpen(false)} />
-                                                    ) : (
-                                                        <>
-                                                            <DropdownItem to="/profile" icon={<User className="w-4 h-4" />} label="My Profile" onClick={() => setDropdownOpen(false)} />
-                                                            <DropdownItem to="/profile?tab=orders" icon={<Package className="w-4 h-4" />} label="My Orders" onClick={() => setDropdownOpen(false)} />
-                                                        </>
+                                                    {isAdmin && (
+                                                        <DropdownItem to="/admin/dashboard" icon={<Menu className="w-4 h-4" />} label="Admin Dashboard" onClick={() => setDropdownOpen(false)} />
                                                     )}
+                                                    <DropdownItem to="/profile" icon={<User className="w-4 h-4" />} label="My Profile" onClick={() => setDropdownOpen(false)} />
+                                                    <DropdownItem to="/profile?tab=orders" icon={<Package className="w-4 h-4" />} label="My Orders" onClick={() => setDropdownOpen(false)} />
                                                     
                                                     <div className="border-t border-gray-100 mt-2 pt-2">
                                                         <button
@@ -290,6 +289,10 @@ const Navbar = () => {
                                 <div className="px-4 py-3 bg-gray-50 mt-4">
                                     <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Account</p>
                                     <div className="flex flex-col">
+                                        {isAdmin && (
+                                            <Link to="/admin/dashboard" className="py-2.5 text-sm font-bold text-orange-500" onClick={() => setIsOpen(false)}>Admin Dashboard</Link>
+                                        )}
+                                        <Link to="/profile" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>My Profile</Link>
                                         <Link to="/profile?tab=orders" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>My Orders</Link>
                                         <Link to="/profile?tab=wishlist" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>Wishlist</Link>
                                         <Link to="/about" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>About Us</Link>
