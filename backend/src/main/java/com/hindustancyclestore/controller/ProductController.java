@@ -87,18 +87,64 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable @NonNull Long id, @RequestBody Product productDetails) {
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable @NonNull Long id,
+            @RequestParam("name") String name,
+            @RequestParam("description") String description,
+            @RequestParam("price") java.math.BigDecimal price,
+            @RequestParam("category") String category,
+            @RequestParam("brand") String brand,
+            @RequestParam("stockQuantity") Integer stockQuantity,
+            @RequestParam(value = "imageType", defaultValue = "URL") String imageType,
+            @RequestParam(value = "imageUrl", required = false) String imageUrl,
+            @RequestParam(value = "mediaUrls", required = false) List<String> mediaUrls,
+            @RequestParam(value = "mediaFiles", required = false) org.springframework.web.multipart.MultipartFile[] mediaFiles) {
+        
         return productRepository.findById(id).map(product -> {
-            product.setName(productDetails.getName());
-            product.setDescription(productDetails.getDescription());
-            product.setPrice(productDetails.getPrice());
-            product.setCategory(productDetails.getCategory());
-            product.setBrand(productDetails.getBrand());
-            product.setStockQuantity(productDetails.getStockQuantity());
-            product.setImageUrl(productDetails.getImageUrl());
-            if (productDetails.getMediaUrls() != null) {
-                product.setMediaUrls(productDetails.getMediaUrls());
+            product.setName(name);
+            product.setDescription(description);
+            product.setPrice(price);
+            product.setCategory(category);
+            product.setBrand(brand);
+            product.setStockQuantity(stockQuantity);
+            product.setImageType(imageType);
+
+            if ("URL".equals(imageType)) {
+                List<String> urls = mediaUrls != null ? mediaUrls : new java.util.ArrayList<>();
+                product.setMediaUrls(urls);
+                if (!urls.isEmpty()) {
+                    product.setImageUrl(urls.get(0));
+                } else {
+                    product.setImageUrl(imageUrl);
+                }
+            } else if ("FILE".equals(imageType)) {
+                if (mediaFiles != null && mediaFiles.length > 0 && !mediaFiles[0].isEmpty()) {
+                    List<String> finalMediaUrls = new java.util.ArrayList<>();
+                    String uploadDir = "uploads";
+                    java.io.File directory = new java.io.File(uploadDir);
+                    if (!directory.exists()) {
+                        directory.mkdirs();
+                    }
+                    for (org.springframework.web.multipart.MultipartFile file : mediaFiles) {
+                        if (!file.isEmpty()) {
+                            String filename = java.util.UUID.randomUUID() + "_" + file.getOriginalFilename();
+                            java.io.File targetFile = new java.io.File(directory, filename);
+                            try {
+                                file.transferTo(targetFile);
+                                finalMediaUrls.add("/uploads/" + filename);
+                            } catch (java.io.IOException e) {
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                    if (!finalMediaUrls.isEmpty()) {
+                        product.setMediaUrls(finalMediaUrls);
+                        product.setImageUrl(finalMediaUrls.get(0));
+                    }
+                }
+                // If FILE and mediaFiles is empty, we keep existing mediaUrls and imageUrl intact.
             }
+
             return ResponseEntity.ok(productRepository.save(product));
         }).orElse(ResponseEntity.notFound().build());
     }

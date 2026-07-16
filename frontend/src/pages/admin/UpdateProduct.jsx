@@ -68,20 +68,28 @@ const UpdateProduct = () => {
         try {
             const API_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
-            if (imageType === 'FILE' && files.length > 0) {
-                alert("Update with File Upload not fully supported in backend PUT endpoint yet. Please use Media URLs or keep existing.");
-                setIsSubmitting(false);
-                return;
+            const data = new FormData();
+            data.append('name', formData.name);
+            data.append('description', formData.description);
+            data.append('price', formData.price);
+            data.append('category', formData.category);
+            data.append('brand', formData.brand);
+            data.append('stockQuantity', formData.stockQuantity);
+            data.append('imageType', imageType);
+
+            if (imageType === 'FILE') {
+                if (files.length > 0) {
+                    files.forEach(f => data.append('mediaFiles', f));
+                }
+            } else {
+                const urls = mediaUrlsInput.split(',').map(s => s.trim()).filter(Boolean);
+                urls.forEach(u => data.append('mediaUrls', u));
+                if (urls.length > 0) data.append('imageUrl', urls[0]);
             }
 
-            const urls = mediaUrlsInput.split(',').map(s => s.trim()).filter(Boolean);
-            const payload = {
-                ...formData,
-                imageUrl: urls.length > 0 ? urls[0] : '',
-                mediaUrls: urls
-            };
-
-            await axios.put(`${API_URL}/api/products/${id}`, payload);
+            await axios.put(`${API_URL}/api/products/${id}`, data, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
 
             alert('Product updated successfully!');
             navigate('/admin/dashboard');
@@ -189,9 +197,16 @@ const UpdateProduct = () => {
                                 <button 
                                     type="button" 
                                     onClick={() => setImageType('URL')} 
-                                    className={`py-3 px-6 rounded-xl flex items-center justify-center gap-2 font-bold transition-colors border ${imageType === 'URL' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-[rgba(255,255,255,0.02)] text-gray-900/50 border-[var(--border-subtle)] hover:bg-[rgba(255,255,255,0.05)]'}`}
+                                    className={`flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold transition-colors border ${imageType === 'URL' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-[rgba(255,255,255,0.02)] text-gray-900/50 border-[var(--border-subtle)] hover:bg-[rgba(255,255,255,0.05)]'}`}
                                 >
-                                    <LinkIcon className="w-4 h-4" /> Keep/Update Image URL
+                                    <LinkIcon className="w-4 h-4" /> Image URL
+                                </button>
+                                <button 
+                                    type="button" 
+                                    onClick={() => setImageType('FILE')} 
+                                    className={`flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold transition-colors border ${imageType === 'FILE' ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-[rgba(255,255,255,0.02)] text-gray-900/50 border-[var(--border-subtle)] hover:bg-[rgba(255,255,255,0.05)]'}`}
+                                >
+                                    <ImageIcon className="w-4 h-4" /> Upload New File
                                 </button>
                             </div>
 
