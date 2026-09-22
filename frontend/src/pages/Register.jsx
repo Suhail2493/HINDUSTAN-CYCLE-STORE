@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { Mail, Lock, User, ArrowRight, ArrowLeft, Bike, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -13,6 +14,7 @@ const Register = () => {
     const [otp, setOtp] = useState('');
     const [error, setError] = useState('');
     const { register } = useAuth();
+    const { success, error: toastError } = useToast();
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
 
@@ -66,9 +68,10 @@ const Register = () => {
         try {
             await register(name, email, password, otp);
             navigate('/login');
-            alert("Registration Successful. Please Login.");
+            success("Registration Successful. Please Login.");
         } catch (err) {
             const message = err.response?.data || 'Registration failed. Invalid OTP or Email already exists.';
+            toastError(message);
             setError(message);
         } finally {
             setLoading(false);

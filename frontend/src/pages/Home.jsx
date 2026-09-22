@@ -103,15 +103,22 @@ const Home = () => {
             </section>
 
             {/* ─── PROMO STRIP ─── */}
-            <section className="bg-gray-900 text-white py-12">
-                <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+            <section className="bg-gray-900 text-white py-12 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500 rounded-full blur-[100px] opacity-10 pointer-events-none"></div>
+                <div className="max-w-7xl mx-auto px-4 md:px-8 text-center relative z-10">
                     <h2 className="text-2xl md:text-4xl font-black font-['Outfit'] mb-4">Need help choosing the right cycle?</h2>
                     <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
-                        Visit our store or contact our experts. We'll help you find the perfect ride based on your height, riding style, and budget.
+                        Take our smart interactive quiz. Our AI-driven Cycle Finder will recommend the perfect ride based on your specific needs, budget, and riding style in seconds!
                     </p>
-                    <a href="tel:+918953110729" className="inline-flex items-center gap-2 bg-white text-gray-900 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors shadow-lg">
-                        <Phone className="w-5 h-5" /> Call an Expert
-                    </a>
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <Link to="/cycle-finder" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-3 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all">
+                            Take the Quiz <ArrowRight className="w-5 h-5" />
+                        </Link>
+                        <a href="tel:+918953110729" className="inline-flex items-center justify-center gap-2 bg-white/10 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/20 transition-all border border-white/10">
+                            <Phone className="w-5 h-5" /> Call an Expert
+                        </a>
+                    </div>
                 </div>
             </section>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useToast } from '../../context/ToastContext';
 import { Plus, Trash2, Edit, AlertCircle, Package, TrendingUp, DollarSign, LayoutDashboard, Bike } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -8,6 +9,7 @@ const AdminDashboard = () => {
     const [products, setProducts] = useState([]);
     const [stats, setStats] = useState({ totalSales: 0, totalOrders: 0 });
     const [outOfStock, setOutOfStock] = useState([]);
+    const { success, error } = useToast();
 
     useEffect(() => {
         fetchProducts();
@@ -51,9 +53,10 @@ const AdminDashboard = () => {
                 const API_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
                 await axios.delete(`${API_URL}/api/products/${id}`);
                 setProducts(products.filter(api => api.id !== id));
-            } catch (error) {
-                console.error("Error deleting product", error);
-                alert("Failed to delete product");
+                success("Product deleted successfully");
+            } catch (err) {
+                console.error("Error deleting product", err);
+                error("Failed to delete product");
             }
         }
     };

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useToast } from '../../context/ToastContext';
 import { ArrowLeft, Bike, Save, Loader2, Image as ImageIcon, Link as LinkIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const UpdateProduct = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { success, error } = useToast();
     const [imageType, setImageType] = useState('URL'); // URL or FILE
     const [files, setFiles] = useState([]);
     const [mediaUrlsInput, setMediaUrlsInput] = useState('');
@@ -44,9 +46,9 @@ const UpdateProduct = () => {
                 setMediaUrlsInput(product.imageUrl);
             }
             setLoading(false);
-        } catch (error) {
-            console.error("Error fetching product", error);
-            alert("Failed to fetch product details");
+        } catch (err) {
+            console.error("Error fetching product", err);
+            error("Failed to fetch product details");
             navigate('/admin/dashboard');
         }
     };
@@ -91,11 +93,11 @@ const UpdateProduct = () => {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
 
-            alert('Product updated successfully!');
+            success('Product updated successfully!');
             navigate('/admin/dashboard');
-        } catch (error) {
-            console.error('Error updating product', error);
-            alert('Failed to update product');
+        } catch (err) {
+            console.error('Error updating product', err);
+            error('Failed to update product');
         } finally {
             setIsSubmitting(false);
         }

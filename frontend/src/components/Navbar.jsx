@@ -220,8 +220,14 @@ const Navbar = () => {
                                 {cat}
                             </Link>
                         ))}
-                        <Link to="/about" className="py-2.5 text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors">
+                        <Link to="/about" className="py-2.5 text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors border-b-2 border-transparent hover:border-orange-500">
                             About Us
+                        </Link>
+                        <Link to="/services" className="py-2.5 text-sm font-medium text-gray-600 hover:text-orange-500 transition-colors border-b-2 border-transparent hover:border-orange-500">
+                            Services
+                        </Link>
+                        <Link to="/cycle-finder" className="py-2.5 text-sm font-bold text-orange-600 hover:text-orange-700 transition-colors border-b-2 border-transparent hover:border-orange-600 flex items-center gap-1.5">
+                            <span className="flex h-2 w-2 relative"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span></span> AI Cycle Finder
                         </Link>
                     </nav>
                 </div>
@@ -296,6 +302,8 @@ const Navbar = () => {
                                         <Link to="/profile?tab=orders" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>My Orders</Link>
                                         <Link to="/profile?tab=wishlist" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>Wishlist</Link>
                                         <Link to="/about" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>About Us</Link>
+                                        <Link to="/services" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>Services</Link>
+                                        <Link to="/cycle-finder" className="py-2.5 text-sm font-bold text-orange-500 flex items-center gap-2" onClick={() => setIsOpen(false)}>AI Cycle Finder <span className="bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded text-[10px]">NEW</span></Link>
                                         <a href="/#contact" className="py-2.5 text-sm font-medium text-orange-500" onClick={() => setIsOpen(false)}>Contact Us</a>
                                     </div>
                                 </div>

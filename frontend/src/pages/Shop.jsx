@@ -17,9 +17,12 @@ const Shop = () => {
     const queryParams = new URLSearchParams(location.search);
     const initialCategory = queryParams.get('category') || 'All';
     const initialSearch = queryParams.get('search') || '';
+    const initialMinPrice = queryParams.get('minPrice') ? parseInt(queryParams.get('minPrice')) : 0;
+    const initialMaxPrice = queryParams.get('maxPrice') ? parseInt(queryParams.get('maxPrice')) : 100000;
 
     const [filter, setFilter] = useState(initialCategory);
     const [search, setSearch] = useState(initialSearch);
+    const [priceRange, setPriceRange] = useState([initialMinPrice, initialMaxPrice]);
     const [sort, setSort] = useState('Featured');
     
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -29,8 +32,11 @@ const Shop = () => {
     useEffect(() => {
         const cat = queryParams.get('category') || 'All';
         const src = queryParams.get('search') || '';
+        const minP = queryParams.get('minPrice') ? parseInt(queryParams.get('minPrice')) : 0;
+        const maxP = queryParams.get('maxPrice') ? parseInt(queryParams.get('maxPrice')) : 100000;
         setFilter(cat);
         setSearch(src);
+        setPriceRange([minP, maxP]);
     }, [location.search]);
 
     useEffect(() => {
@@ -77,11 +83,87 @@ const Shop = () => {
         navigate(`/shop?${params.toString()}`);
     };
 
+    const handlePriceChange = (min, max) => {
+        setPriceRange([min, max]);
+        const params = new URLSearchParams(location.search);
+        if (min === 0 && max === 100000) {
+            params.delete('minPrice');
+            params.delete('maxPrice');
+        } else {
+            params.set('minPrice', min);
+            params.set('maxPrice', max);
+        }
+        navigate(`/shop?${params.toString()}`);
+    };
+
+    const smartSearchMatches = (p, search) => {
+        if (!search) return true;
+        const q = search.toLowerCase();
+        
+        // Direct basic match
+        if (p.name.toLowerCase().includes(q) || 
+            p.category.toLowerCase().includes(q) || 
+            (p.brand && p.brand.toLowerCase().includes(q)) ||
+            (p.description && p.description.toLowerCase().includes(q))) {
+            return true;
+        }
+
+        // Semantic/Keyword extraction
+        const isKids = q.includes("kid") || q.includes("child") || q.includes("boy") || q.includes("girl") || q.includes("toddler");
+        const isMTB = q.includes("mountain") || q.includes("offroad") || q.includes("trail") || q.includes("dirt") || q.includes("rough");
+        const isRoad = q.includes("road") || q.includes("speed") || q.includes("race") || q.includes("fast") || q.includes("highway");
+        const isHybrid = q.includes("hybrid") || q.includes("commute") || q.includes("city") || q.includes("urban") || q.includes("daily");
+        const isClassic = q.includes("classic") || q.includes("vintage") || q.includes("old") || q.includes("retro") || q.includes("traditional");
+        const isElectric = q.includes("electric") || q.includes("ev") || q.includes("battery") || q.includes("motor");
+        
+        // Budget extraction e.g., "under 10000", "below 5000", "< 15000"
+        let budgetMatch = true;
+        const underMatch = q.match(/(under|below|<)\s*(?:rs|inr|₹)?\s*(\d+)/);
+        if (underMatch) {
+            const amount = parseInt(underMatch[2]);
+            if (p.price > amount) budgetMatch = false; // Strictly enforce budget if mentioned
+        }
+
+        const overMatch = q.match(/(over|above|>)\s*(?:rs|inr|₹)?\s*(\d+)/);
+        if (overMatch) {
+            const amount = parseInt(overMatch[2]);
+            if (p.price < amount) budgetMatch = false; // Strictly enforce budget if mentioned
+        }
+
+        // If a semantic category matched AND it fits the budget, it's a match
+        let categoryMatched = false;
+        if (isKids && p.category === 'Kids') categoryMatched = true;
+        if (isMTB && p.category === 'MTB') categoryMatched = true;
+        if (isRoad && p.category === 'Road') categoryMatched = true;
+        if (isHybrid && p.category === 'Hybrid') categoryMatched = true;
+        if (isClassic && p.category === 'Classic') categoryMatched = true;
+        if (isElectric && p.category === 'Electric') categoryMatched = true;
+
+        // If user typed a category intent but this product isn't it, return false
+        const hasCategoryIntent = isKids || isMTB || isRoad || isHybrid || isClassic || isElectric;
+        if (hasCategoryIntent && !categoryMatched) {
+            return false; 
+        }
+        
+        // If they had a budget intent and we got here (and budget matches), return true
+        const hasBudgetIntent = underMatch || overMatch;
+        if (hasBudgetIntent && budgetMatch) {
+            return true;
+        }
+
+        // If category matched and budget matched (if any)
+        if (categoryMatched && budgetMatch) {
+            return true;
+        }
+
+        return false;
+    };
+
     let filteredProducts = products.filter(p => {
         const matchesFilter = filter === 'All' || p.category === filter;
-        const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
-                              p.category.toLowerCase().includes(search.toLowerCase());
-        return matchesFilter && matchesSearch;
+        const matchesSearch = smartSearchMatches(p, search);
+        const matchesPrice = p.price >= priceRange[0] && p.price <= priceRange[1];
+        return matchesFilter && matchesSearch && matchesPrice;
     });
 
     if (sort === 'Price: Low to High') {
@@ -186,10 +268,30 @@ const Shop = () => {
                             </div>
                         </div>
 
+                        {/* Price Filter */}
+                        <div className="mb-6">
+                            <h3 className="font-bold text-gray-900 mb-3 text-sm uppercase tracking-wider">Max Price</h3>
+                            <div className="px-2">
+                                <input 
+                                    type="range" 
+                                    min="0" 
+                                    max="100000" 
+                                    step="1000"
+                                    value={priceRange[1]} 
+                                    onChange={(e) => handlePriceChange(priceRange[0], parseInt(e.target.value))}
+                                    className="w-full accent-orange-500"
+                                />
+                                <div className="flex justify-between text-xs font-bold text-gray-500 mt-2">
+                                    <span>₹0</span>
+                                    <span className="text-orange-500">₹{priceRange[1].toLocaleString()}</span>
+                                </div>
+                            </div>
+                        </div>
+
                         {/* Clear Filters */}
-                        {(filter !== 'All' || search !== '') && (
+                        {(filter !== 'All' || search !== '' || priceRange[1] !== 100000) && (
                             <button 
-                                onClick={() => { handleFilterChange('All'); handleSearchChange(''); }}
+                                onClick={() => { handleFilterChange('All'); handleSearchChange(''); handlePriceChange(0, 100000); }}
                                 className="w-full py-2 text-sm font-semibold text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors"
                             >
                                 Clear All Filters

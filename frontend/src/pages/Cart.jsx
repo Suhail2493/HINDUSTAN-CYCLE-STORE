@@ -3,7 +3,6 @@ import { Trash2, ShoppingBag, Minus, Plus, Loader2, ArrowRight, Tag } from 'luci
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from '../components/Navbar';
 
 const Cart = () => {
     const { cart, removeFromCart, updateCartItemQuantity, clearCart, user } = useAuth();
@@ -50,7 +49,7 @@ const Cart = () => {
 
     const EmptyState = ({ isLoggedOut }) => (
         <div style={{ background: 'var(--bg-base)', minHeight: '100vh' }}>
-            <Navbar />
+            <div style={{ height: '72px' }} />
             <div className="flex flex-col items-center justify-center px-4 py-32 sm:py-40 gap-5 sm:gap-6">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.85 }}
@@ -82,9 +81,6 @@ const Cart = () => {
 
     return (
         <div style={{ background: 'var(--bg-base)', minHeight: '100vh' }}>
-            <Navbar />
-
-            {/* Spacer matching fixed navbar height */}
             <div style={{ height: '72px' }} />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16 sm:pb-20">

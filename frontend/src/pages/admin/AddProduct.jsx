@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import { useToast } from '../../context/ToastContext';
 import { PlusCircle, ArrowLeft, Bike, Image as ImageIcon, Link as LinkIcon, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const AddProduct = () => {
     const navigate = useNavigate();
+    const { success, error } = useToast();
     const [imageType, setImageType] = useState('URL'); // URL or FILE
     const [files, setFiles] = useState([]);
     const [mediaUrlsInput, setMediaUrlsInput] = useState('');
@@ -57,11 +59,11 @@ const AddProduct = () => {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
 
-            alert('Product added successfully!');
+            success('Product added successfully!');
             navigate('/admin/dashboard');
-        } catch (error) {
-            console.error('Error adding product', error);
-            alert('Failed to add product');
+        } catch (err) {
+            console.error('Error adding product', err);
+            error('Failed to add product');
         } finally {
             setIsSubmitting(false);
         }
