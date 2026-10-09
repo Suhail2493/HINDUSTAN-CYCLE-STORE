@@ -192,58 +192,6 @@ const Home = () => {
                     </div>
                 </div>
             </section>
-
-            {/* ─── FOOTER ─── */}
-            <footer className="bg-white border-t border-gray-200">
-                <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
-                        {/* Brand */}
-                        <div className="lg:col-span-2">
-                            <div className="flex items-center gap-2 mb-4">
-                                <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center">
-                                    <Bike className="w-5 h-5 text-white" />
-                                </div>
-                                <span className="font-['Outfit'] font-black text-xl text-gray-900">HINDUSTAN CYCLE</span>
-                            </div>
-                            <p className="text-gray-500 leading-relaxed max-w-sm">
-                                Your trusted cycling partner since 2009. Premium cycles, expert service, and the best prices in Uttar Pradesh.
-                            </p>
-                        </div>
-
-                        {/* Quick Links */}
-                        <div>
-                            <h4 className="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Quick Links</h4>
-                            <ul className="space-y-3 text-sm text-gray-600">
-                                <li><Link to="/shop" className="hover:text-orange-500">Shop All Cycles</Link></li>
-                                <li><Link to="/about" className="hover:text-orange-500">About Us</Link></li>
-                                <li><Link to="/profile" className="hover:text-orange-500">My Account</Link></li>
-                                <li><a href="/#contact" className="hover:text-orange-500">Contact Support</a></li>
-                            </ul>
-                        </div>
-
-                        {/* Categories */}
-                        <div>
-                            <h4 className="font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm">Top Categories</h4>
-                            <ul className="space-y-3 text-sm text-gray-600">
-                                <li><Link to="/shop?category=MTB" className="hover:text-orange-500">Mountain Bikes (MTB)</Link></li>
-                                <li><Link to="/shop?category=Road" className="hover:text-orange-500">Road Bikes</Link></li>
-                                <li><Link to="/shop?category=Classic" className="hover:text-orange-500">Classic Roadsters</Link></li>
-                                <li><Link to="/shop?category=Kids" className="hover:text-orange-500">Kids Cycles</Link></li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                        <p className="text-sm text-gray-500 text-center md:text-left">
-                            © {new Date().getFullYear()} <span className="font-bold text-gray-900">Hindustan Cycle Store</span>. All rights reserved.
-                        </p>
-                        <div className="flex gap-4">
-                            {/* Payment icons could go here */}
-                            <span className="text-sm text-gray-400">Secure Checkout</span>
-                        </div>
-                    </div>
-                </div>
-            </footer>
         </div>
     );
 };

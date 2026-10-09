@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ChatBot from './components/ChatBot';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -26,43 +27,47 @@ function App() {
     <ToastProvider>
       <AuthProvider>
         <Router>
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/products/:id" element={<ProductDetails />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/cycle-finder" element={<CycleFinder />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/profile" element={<Profile />} />
+          <div className="min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Shop />} />
+                <Route path="/products/:id" element={<ProductDetails />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/cycle-finder" element={<CycleFinder />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/profile" element={<Profile />} />
 
-            {/* Admin Routes */}
-            <Route path="/admin/dashboard" element={
-              <AdminRoute>
-                <AdminDashboard />
-              </AdminRoute>
-            } />
-            <Route path="/admin/add-product" element={
-              <AdminRoute>
-                <AddProduct />
-              </AdminRoute>
-            } />
-            <Route path="/admin/edit-product/:id" element={
-              <AdminRoute>
-                <UpdateProduct />
-              </AdminRoute>
-            } />
+                {/* Admin Routes */}
+                <Route path="/admin/dashboard" element={
+                  <AdminRoute>
+                    <AdminDashboard />
+                  </AdminRoute>
+                } />
+                <Route path="/admin/add-product" element={
+                  <AdminRoute>
+                    <AddProduct />
+                  </AdminRoute>
+                } />
+                <Route path="/admin/edit-product/:id" element={
+                  <AdminRoute>
+                    <UpdateProduct />
+                  </AdminRoute>
+                } />
 
-            {/* 404 Catch-All */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-
-          {/* AI Shopping Assistant - Available on every page */}
-          <ChatBot />
+                {/* 404 Catch-All */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
+            <Footer />
+            {/* AI Shopping Assistant - Available on every page */}
+            <ChatBot />
+          </div>
         </Router>
       </AuthProvider>
     </ToastProvider>

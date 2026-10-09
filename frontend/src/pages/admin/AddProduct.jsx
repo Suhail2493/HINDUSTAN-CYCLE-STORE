@@ -219,23 +219,6 @@ const AddProduct = () => {
                     </form>
                 </motion.div>
             </div>
-
-            {/* Footer */}
-            <footer style={{ background: 'var(--bg-surface)', borderTop: '1px solid rgba(255,255,255,0.04)' }} className="mt-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center">
-                                <Bike className="w-4 h-4 text-white" />
-                            </div>
-                            <span className="font-['Outfit'] font-black text-base gradient-text">HINDUSTAN CYCLE STORE (ADMIN)</span>
-                        </div>
-                        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                            © {new Date().getFullYear()} Hindustan Cycle Store. All rights reserved.
-                        </p>
-                    </div>
-                </div>
-            </footer>
         </div>
     );
 };
