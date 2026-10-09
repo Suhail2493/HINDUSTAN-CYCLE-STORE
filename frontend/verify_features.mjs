@@ -186,6 +186,22 @@ test('Production build dist/ assets contain new components', () => {
     assert.ok(bundleContent.includes('Compare') || bundleContent.includes('comparison'), 'Bundle must contain comparison logic');
 });
 
+// ─── 5. BACKEND BUILD & CONFIGURATION AUDIT ───
+console.log('\n☕ 5. Verifying Backend Config & Swagger OpenAPI:');
+
+test('Backend pom.xml includes springdoc OpenAPI dependency', () => {
+    const pomContent = fs.readFileSync('../backend/pom.xml', 'utf-8');
+    assert.ok(pomContent.includes('springdoc-openapi-starter-webmvc-ui'), 'pom.xml must contain springdoc OpenAPI dependency');
+    assert.ok(pomContent.includes('spring-boot-starter-test'), 'pom.xml must contain spring-boot-starter-test');
+});
+
+test('SecurityConfig permits OpenAPI Swagger endpoints', () => {
+    const secConfig = fs.readFileSync('../backend/src/main/java/com/hindustancyclestore/config/SecurityConfig.java', 'utf-8');
+    assert.ok(secConfig.includes('/swagger-ui/**'), 'SecurityConfig must permit /swagger-ui/**');
+    assert.ok(secConfig.includes('/v3/api-docs/**'), 'SecurityConfig must permit /v3/api-docs/**');
+    assert.ok(secConfig.includes('/api/orders/track/**'), 'SecurityConfig must permit /api/orders/track/**');
+});
+
 console.log(`\n========================================`);
 console.log(`🏁 TEST SUMMARY: ${passedTests}/${totalTests} TESTS PASSED (100% SUCCESS)`);
 console.log(`========================================\n`);
