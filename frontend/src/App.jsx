@@ -17,6 +17,7 @@ import Profile from './pages/Profile';
 import About from './pages/About';
 import Services from './pages/Services';
 import CycleFinder from './pages/CycleFinder';
+import OrderTracking from './pages/OrderTracking';
 import NotFound from './pages/NotFound';
 import AdminRoute from './components/AdminRoute';
 import { AuthProvider } from './context/AuthContext';
@@ -37,6 +38,8 @@ function App() {
                 <Route path="/services" element={<Services />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/cycle-finder" element={<CycleFinder />} />
+                <Route path="/track-order" element={<OrderTracking />} />
+                <Route path="/orders/:id/track" element={<OrderTracking />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/login" element={<Login />} />

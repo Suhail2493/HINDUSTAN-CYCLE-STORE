@@ -5,7 +5,7 @@ import axios from 'axios';
 import {
     User, Package, Heart, LogOut, ChevronRight,
     Edit3, Save, X, ShoppingCart, Star, MapPin, Phone,
-    Mail, CheckCircle, Clock, Loader2, Trash2, Bike
+    Mail, CheckCircle, Clock, Loader2, Trash2, Bike, Truck
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -341,12 +341,18 @@ const OrderCard = ({ order }) => {
                         <p className="font-medium text-gray-900">{order.paymentMethod}</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                     <span className={statusClass}>
                         {order.status}
                     </span>
+                    <Link
+                        to={`/track-order?orderId=${order.id}`}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors border border-orange-200"
+                    >
+                        <Truck className="w-3.5 h-3.5" /> Track
+                    </Link>
                     <button onClick={() => setExpanded(!expanded)} className="text-sm font-semibold text-orange-400 hover:text-orange-300 transition-colors">
-                        {expanded ? 'Hide Details' : 'View Details'}
+                        {expanded ? 'Hide' : 'Details'}
                     </button>
                 </div>
             </div>

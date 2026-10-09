@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShoppingCart, Menu, X, User, Heart, Package, LogOut, ChevronDown, Bike, Search, Phone, Mail } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, Heart, Package, LogOut, ChevronDown, Bike, Search, Phone, Mail, Truck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CATEGORIES = ['All', 'MTB', 'Hybrid', 'Road', 'Classic', 'Kids'];
@@ -61,6 +61,9 @@ const Navbar = () => {
                         <a href="mailto:ansarisuhail307@gmail.com" className="flex items-center gap-1 hover:text-orange-500 transition-colors">
                             <Mail className="w-3.5 h-3.5" /> ansarisuhail307@gmail.com
                         </a>
+                        <Link to="/track-order" className="flex items-center gap-1 hover:text-orange-500 transition-colors font-medium">
+                            <Truck className="w-3.5 h-3.5" /> Track Order
+                        </Link>
                         <Link to="/#contact" className="font-semibold text-orange-500 hover:text-orange-600 transition-colors">
                             Contact Us
                         </Link>
@@ -169,6 +172,7 @@ const Navbar = () => {
                                                     )}
                                                     <DropdownItem to="/profile" icon={<User className="w-4 h-4" />} label="My Profile" onClick={() => setDropdownOpen(false)} />
                                                     <DropdownItem to="/profile?tab=orders" icon={<Package className="w-4 h-4" />} label="My Orders" onClick={() => setDropdownOpen(false)} />
+                                                    <DropdownItem to="/track-order" icon={<Truck className="w-4 h-4" />} label="Track Order" onClick={() => setDropdownOpen(false)} />
                                                     
                                                     <div className="border-t border-gray-100 mt-2 pt-2">
                                                         <button
@@ -300,6 +304,9 @@ const Navbar = () => {
                                         )}
                                         <Link to="/profile" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>My Profile</Link>
                                         <Link to="/profile?tab=orders" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>My Orders</Link>
+                                        <Link to="/track-order" className="py-2.5 text-sm font-medium text-gray-700 flex items-center gap-2" onClick={() => setIsOpen(false)}>
+                                            <Truck className="w-4 h-4 text-orange-500" /> Track Order
+                                        </Link>
                                         <Link to="/profile?tab=wishlist" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>Wishlist</Link>
                                         <Link to="/about" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>About Us</Link>
                                         <Link to="/services" className="py-2.5 text-sm font-medium text-gray-700" onClick={() => setIsOpen(false)}>Services</Link>

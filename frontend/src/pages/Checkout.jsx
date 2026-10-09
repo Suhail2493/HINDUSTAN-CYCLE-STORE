@@ -91,13 +91,17 @@ const Checkout = () => {
                         });
 
                         // 3. Place the actual order in our database
-                        await axios.post(`${API_URL}/api/orders/place?shippingAddress=${encodeURIComponent(address)}&paymentMethod=RAZORPAY`);
+                        const orderRes = await axios.post(`${API_URL}/api/orders/place?shippingAddress=${encodeURIComponent(address)}&paymentMethod=RAZORPAY`);
+                        const placedOrder = orderRes.data;
 
-                        setCheckoutSuccess("Payment Verified & Order Placed Successfully!");
+                        setCheckoutSuccess("Payment Verified & Order Placed Successfully! Redirecting to Order Tracker...");
                         setTimeout(() => {
-                            navigate('/profile?tab=orders');
-                            window.location.reload();
-                        }, 2000);
+                            if (placedOrder && placedOrder.id) {
+                                navigate(`/track-order?orderId=${placedOrder.id}`);
+                            } else {
+                                navigate('/profile?tab=orders');
+                            }
+                        }, 1800);
                     } catch (err) {
                         console.error("Verification Error", err);
                         setCheckoutError("Payment Verification Failed on Server. Please contact support.");

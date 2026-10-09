@@ -128,6 +128,11 @@ const Footer = () => {
                                     My Orders & Account
                                 </Link>
                             </li>
+                            <li>
+                                <Link to="/track-order" className="text-gray-600 hover:text-orange-600 flex items-center gap-1.5 transition-colors">
+                                    <Truck className="w-3.5 h-3.5 text-orange-500" /> Track Order Status
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 

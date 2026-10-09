@@ -30,6 +30,9 @@ public class Order {
     private String shippingAddress;
     private String paymentId; // Mock Payment ID
     private String paymentMethod; // "CARD", "UPI", "PAYTM"
+    private String trackingNumber;
+    private String carrier;
+    private LocalDateTime estimatedDeliveryDate;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> items = new ArrayList<>();
