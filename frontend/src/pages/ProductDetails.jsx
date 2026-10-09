@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import { ShoppingCart, Heart, Star, MessageCircle, Loader2, Package, CheckCircle, Bike } from 'lucide-react';
+import { ShoppingCart, Heart, Star, MessageCircle, Loader2, Package, CheckCircle, Bike, Scale } from 'lucide-react';
+import { useComparison } from '../context/ComparisonContext';
 import { motion } from 'framer-motion';
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
@@ -11,6 +12,7 @@ const ProductDetails = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { user, addToCart, addToWishlist, removeFromWishlist, isInWishlist } = useAuth();
+    const { toggleCompare, isInCompare } = useComparison();
     const [product, setProduct] = useState(null);
     const [reviews, setReviews] = useState([]);
     const [questions, setQuestions] = useState([]);
@@ -284,11 +286,11 @@ const ProductDetails = () => {
                         )}
 
                         {/* Actions */}
-                        <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-10">
                             <button
                                 onClick={handleAddToCart}
                                 disabled={addingToCart || isOutOfStock}
-                                className="btn-primary flex-1 py-4 text-base justify-center disabled:opacity-50"
+                                className="btn-primary flex-1 py-4 text-base justify-center disabled:opacity-50 shadow-sm"
                             >
                                 {addingToCart ? (
                                     <><Loader2 className="w-5 h-5 animate-spin" /> Adding...</>
@@ -299,13 +301,21 @@ const ProductDetails = () => {
                             <button
                                 onClick={handleWishlist}
                                 disabled={wishlistLoading}
-                                className={`btn-ghost py-4 px-6 justify-center ${isInWishlist(product.id) ? 'text-red-500 border-red-500/30 bg-red-500/5 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/50' : ''}`}
+                                className={`btn-ghost py-4 px-5 justify-center ${isInWishlist(product.id) ? 'text-red-500 border-red-500/30 bg-red-500/5 hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/50' : ''}`}
                             >
                                 {wishlistLoading ? (
                                     <Loader2 className="w-5 h-5 animate-spin" />
                                 ) : (
-                                    <><Heart className={`w-5 h-5 ${isInWishlist(product.id) ? 'fill-current' : ''}`} /> {isInWishlist(product.id) ? 'Saved' : 'Wishlist'}</>
+                                    <><Heart className={`w-5 h-5 ${isInWishlist(product.id) ? 'fill-current text-red-500' : ''}`} /> {isInWishlist(product.id) ? 'Saved' : 'Wishlist'}</>
                                 )}
+                            </button>
+                            <button
+                                onClick={() => toggleCompare(product)}
+                                className={`btn-ghost py-4 px-5 justify-center ${inCompare ? 'text-orange-500 border-orange-500/30 bg-orange-500/10 hover:bg-orange-500/15' : ''}`}
+                                title={inCompare ? 'In Comparison' : 'Compare with other cycles'}
+                            >
+                                <Scale className="w-5 h-5" />
+                                <span>{inCompare ? 'In Compare' : 'Compare'}</span>
                             </button>
                         </div>
 

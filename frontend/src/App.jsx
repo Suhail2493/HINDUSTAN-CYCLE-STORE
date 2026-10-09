@@ -20,14 +20,18 @@ import CycleFinder from './pages/CycleFinder';
 import OrderTracking from './pages/OrderTracking';
 import NotFound from './pages/NotFound';
 import AdminRoute from './components/AdminRoute';
+import ComparisonBar from './components/ComparisonBar';
+import ComparisonModal from './components/ComparisonModal';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { ComparisonProvider } from './context/ComparisonContext';
 
 function App() {
   return (
     <ToastProvider>
       <AuthProvider>
-        <Router>
+        <ComparisonProvider>
+          <Router>
           <div className="min-h-screen flex flex-col">
             <Navbar />
             <main className="flex-1">
@@ -68,10 +72,14 @@ function App() {
               </Routes>
             </main>
             <Footer />
+            {/* Cycle Comparison Floating Bar & Modal */}
+            <ComparisonBar />
+            <ComparisonModal />
             {/* AI Shopping Assistant - Available on every page */}
             <ChatBot />
           </div>
         </Router>
+        </ComparisonProvider>
       </AuthProvider>
     </ToastProvider>
   );

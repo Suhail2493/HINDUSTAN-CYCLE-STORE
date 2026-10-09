@@ -1,16 +1,19 @@
-import { ShoppingCart, Heart, Loader2, Package, Star, Bike } from 'lucide-react';
+import { ShoppingCart, Heart, Loader2, Package, Star, Bike, Scale } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useComparison } from '../context/ComparisonContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 const ProductCard = ({ product }) => {
     const { addToCart, user, addToWishlist, removeFromWishlist, isInWishlist } = useAuth();
+    const { toggleCompare, isInCompare } = useComparison();
     const [adding, setAdding] = useState(false);
     const [wishlistLoading, setWishlistLoading] = useState(false);
     const [justAdded, setJustAdded] = useState(false);
     const navigate = useNavigate();
 
     const inWishlist = isInWishlist(product.id);
+    const inCompare = isInCompare(product.id);
     const isOutOfStock = product.stockQuantity <= 0;
     const isLowStock = product.stockQuantity > 0 && product.stockQuantity < 5;
 
@@ -73,20 +76,39 @@ const ProductCard = ({ product }) => {
                 )}
             </div>
 
-            {/* Wishlist Button */}
-            <button
-                aria-label={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
-                onClick={handleWishlist}
-                disabled={wishlistLoading}
-                className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors"
-                title={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
-            >
-                {wishlistLoading ? (
-                    <Loader2 className="w-4 h-4 text-gray-400 animate-spin" />
-                ) : (
-                    <Heart className={`w-4 h-4 ${inWishlist ? 'text-red-500 fill-current' : 'text-gray-400'}`} />
-                )}
-            </button>
+            {/* Top Right Quick Actions (Wishlist & Compare) */}
+            <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+                <button
+                    aria-label={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                    onClick={handleWishlist}
+                    disabled={wishlistLoading}
+                    className="p-2 rounded-full bg-white shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors"
+                    title={inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                >
+                    {wishlistLoading ? (
+                        <Loader2 className="w-4 h-4 text-gray-400 animate-spin" />
+                    ) : (
+                        <Heart className={`w-4 h-4 ${inWishlist ? 'text-red-500 fill-current' : 'text-gray-400'}`} />
+                    )}
+                </button>
+
+                <button
+                    aria-label="Compare"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleCompare(product);
+                    }}
+                    className={`p-2 rounded-full shadow-sm border transition-colors ${
+                        inCompare
+                            ? 'bg-orange-500 text-white border-orange-600'
+                            : 'bg-white text-gray-400 border-gray-100 hover:text-orange-500 hover:bg-gray-50'
+                    }`}
+                    title={inCompare ? 'Remove from Comparison' : 'Compare with other cycles'}
+                >
+                    <Scale className="w-4 h-4" />
+                </button>
+            </div>
 
             {/* Image */}
             <div className="relative aspect-square overflow-hidden bg-gray-50 flex items-center justify-center p-4">
