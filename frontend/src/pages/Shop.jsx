@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { SlidersHorizontal, Search, X, ChevronDown, Check } from 'lucide-react';
+import { SlidersHorizontal, Search, X, ChevronDown, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CATEGORIES = ['All', 'MTB', 'Hybrid', 'Road', 'Classic', 'Kids'];
@@ -24,6 +24,8 @@ const Shop = () => {
     const [search, setSearch] = useState(initialSearch);
     const [priceRange, setPriceRange] = useState([initialMinPrice, initialMaxPrice]);
     const [sort, setSort] = useState('Featured');
+    const [currentPage, setCurrentPage] = useState(1);
+    const [itemsPerPage, setItemsPerPage] = useState(6);
     
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
     const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
@@ -69,6 +71,7 @@ const Shop = () => {
     // Update URL when filter/search changes locally
     const handleFilterChange = (cat) => {
         setFilter(cat);
+        setCurrentPage(1);
         const params = new URLSearchParams(location.search);
         if (cat === 'All') params.delete('category');
         else params.set('category', cat);
@@ -77,6 +80,7 @@ const Shop = () => {
 
     const handleSearchChange = (val) => {
         setSearch(val);
+        setCurrentPage(1);
         const params = new URLSearchParams(location.search);
         if (!val) params.delete('search');
         else params.set('search', val);
@@ -85,6 +89,7 @@ const Shop = () => {
 
     const handlePriceChange = (min, max) => {
         setPriceRange([min, max]);
+        setCurrentPage(1);
         const params = new URLSearchParams(location.search);
         if (min === 0 && max === 100000) {
             params.delete('minPrice');
@@ -171,6 +176,10 @@ const Shop = () => {
     } else if (sort === 'Price: High to Low') {
         filteredProducts.sort((a, b) => b.price - a.price);
     }
+
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginatedProducts = filteredProducts.slice(startIndex, startIndex + itemsPerPage);
 
     return (
         <div className="bg-gray-50 min-h-[calc(100vh-140px)]">
@@ -306,15 +315,15 @@ const Shop = () => {
                     {/* Desktop Toolbar */}
                     <div className="hidden md:flex items-center justify-between bg-white border border-gray-200 p-4 rounded-xl mb-6 shadow-sm">
                         <p className="text-sm text-gray-600 font-medium">
-                            Showing <span className="font-bold text-gray-900">{filteredProducts.length}</span> products
+                            Showing <span className="font-bold text-gray-900">{filteredProducts.length > 0 ? startIndex + 1 : 0} – {Math.min(startIndex + itemsPerPage, filteredProducts.length)}</span> of <span className="font-bold text-gray-900">{filteredProducts.length}</span> cycles
                         </p>
                         <div className="flex items-center gap-3">
                             <span className="text-sm font-semibold text-gray-700">Sort By:</span>
                             <div className="relative">
                                 <select 
                                     value={sort}
-                                    onChange={(e) => setSort(e.target.value)}
-                                    className="bg-gray-50 border border-gray-200 px-4 py-2 rounded-lg text-sm font-semibold text-gray-700 appearance-none pr-8 outline-none focus:border-orange-500 min-w-[160px]"
+                                    onChange={(e) => { setSort(e.target.value); setCurrentPage(1); }}
+                                    className="bg-gray-50 border border-gray-200 px-4 py-2 rounded-lg text-sm font-semibold text-gray-700 appearance-none pr-8 outline-none focus:border-orange-500 min-w-[160px] cursor-pointer"
                                 >
                                     {SORTS.map(s => <option key={s} value={s}>{s}</option>)}
                                 </select>
@@ -323,14 +332,18 @@ const Shop = () => {
                         </div>
                     </div>
 
-                    {/* Loading State */}
+                    {/* Loading State Skeleton */}
                     {loading ? (
-                        <div className="flex flex-col items-center justify-center py-20 gap-4 bg-white border border-gray-200 rounded-xl">
-                            <div className="relative w-12 h-12">
-                                <div className="absolute inset-0 rounded-full border-2 border-gray-200" />
-                                <div className="absolute inset-0 rounded-full border-2 border-t-orange-500 animate-spin" />
-                            </div>
-                            <p className="text-sm text-gray-500 font-medium">Loading catalog...</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                            {Array.from({ length: itemsPerPage }).map((_, i) => (
+                                <div key={i} className="bg-white rounded-xl border border-gray-200 p-4 animate-pulse flex flex-col">
+                                    <div className="aspect-square bg-gray-100 rounded-lg mb-4" />
+                                    <div className="h-3.5 bg-gray-200 rounded w-1/4 mb-2" />
+                                    <div className="h-5 bg-gray-200 rounded w-4/5 mb-3" />
+                                    <div className="h-6 bg-gray-200 rounded w-2/5 mb-6" />
+                                    <div className="h-10 bg-gray-100 rounded-lg mt-auto" />
+                                </div>
+                            ))}
                         </div>
                     ) : filteredProducts.length === 0 ? (
                         <motion.div
@@ -347,19 +360,86 @@ const Shop = () => {
                             </p>
                             <button 
                                 onClick={() => { handleFilterChange('All'); handleSearchChange(''); }}
-                                className="bg-orange-500 text-white font-bold py-2.5 px-6 rounded-lg hover:bg-orange-600 transition-colors"
+                                className="bg-orange-500 text-white font-bold py-2.5 px-6 rounded-lg hover:bg-orange-600 transition-colors shadow-sm"
                             >
                                 Clear All Filters
                             </button>
                         </motion.div>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                            <AnimatePresence>
-                                {filteredProducts.map(product => (
-                                    <ProductCard key={product.id} product={product} />
-                                ))}
-                            </AnimatePresence>
-                        </div>
+                        <>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                                <AnimatePresence>
+                                    {paginatedProducts.map(product => (
+                                        <ProductCard key={product.id} product={product} />
+                                    ))}
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Pagination Controls */}
+                            {filteredProducts.length > 0 && (
+                                <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-gray-200 p-4 rounded-xl shadow-sm">
+                                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                                        <span>Per page:</span>
+                                        <select
+                                            value={itemsPerPage}
+                                            onChange={(e) => { setItemsPerPage(Number(e.target.value)); setCurrentPage(1); }}
+                                            className="bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-gray-800 outline-none focus:border-orange-500 cursor-pointer"
+                                        >
+                                            <option value={6}>6 cycles</option>
+                                            <option value={9}>9 cycles</option>
+                                            <option value={12}>12 cycles</option>
+                                            <option value={24}>24 cycles</option>
+                                        </select>
+                                        <span className="hidden sm:inline">• Page {currentPage} of {totalPages}</span>
+                                    </div>
+
+                                    {totalPages > 1 && (
+                                        <div className="flex items-center gap-1.5">
+                                            <button
+                                                disabled={currentPage === 1}
+                                                onClick={() => {
+                                                    setCurrentPage(p => Math.max(p - 1, 1));
+                                                    window.scrollTo({ top: 120, behavior: 'smooth' });
+                                                }}
+                                                className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 transition-colors"
+                                                aria-label="Previous page"
+                                            >
+                                                <ChevronLeft className="w-4 h-4" />
+                                            </button>
+
+                                            {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+                                                <button
+                                                    key={pageNum}
+                                                    onClick={() => {
+                                                        setCurrentPage(pageNum);
+                                                        window.scrollTo({ top: 120, behavior: 'smooth' });
+                                                    }}
+                                                    className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                                        currentPage === pageNum
+                                                            ? 'bg-orange-500 text-white shadow-sm'
+                                                            : 'border border-gray-200 hover:bg-gray-50 text-gray-700'
+                                                    }`}
+                                                >
+                                                    {pageNum}
+                                                </button>
+                                            ))}
+
+                                            <button
+                                                disabled={currentPage === totalPages}
+                                                onClick={() => {
+                                                    setCurrentPage(p => Math.min(p + 1, totalPages));
+                                                    window.scrollTo({ top: 120, behavior: 'smooth' });
+                                                }}
+                                                className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed text-gray-700 transition-colors"
+                                                aria-label="Next page"
+                                            >
+                                                <ChevronRight className="w-4 h-4" />
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </div>
